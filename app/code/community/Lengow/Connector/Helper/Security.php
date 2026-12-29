@@ -26,8 +26,6 @@ class Lengow_Connector_Helper_Security extends Mage_Core_Helper_Abstract
      * @var array lengow authorized ips
      */
     protected $_ipsLengow = array(
-        '127.0.0.1',
-        '10.0.4.150',
         '46.19.183.204',
         '46.19.183.217',
         '46.19.183.218',
@@ -79,15 +77,11 @@ class Lengow_Connector_Helper_Security extends Mage_Core_Helper_Abstract
      */
     public function checkWebserviceAccess($token, $storeId = 0)
     {
-        if (!(bool) $this->_configHelper->get(Lengow_Connector_Helper_Config::AUTHORIZED_IP_ENABLED)
-            && $this->checkToken($token, $storeId)
-        ) {
-            return true;
+        if ((bool) $this->_configHelper->get(Lengow_Connector_Helper_Config::AUTHORIZED_IP_ENABLED)) {
+            return $this->checkIp();
         }
-        if ($this->checkIp()) {
-            return true;
-        }
-        return false;
+
+        return $this->checkToken($token, $storeId);
     }
 
     /**
